@@ -9,22 +9,28 @@ import {
 
 function InsightCard({ title, value, hint, tone = 'slate' }) {
   const tones = {
-    slate: 'from-white to-slate-50 ring-slate-200/80',
-    emerald: 'from-emerald-50/80 to-white ring-emerald-100',
-    amber: 'from-amber-50/80 to-white ring-amber-100',
-    indigo: 'from-indigo-50/80 to-white ring-indigo-100',
+    slate:
+      'from-white to-slate-50 ring-slate-200/80 dark:from-slate-900 dark:to-slate-800 dark:ring-slate-700',
+    emerald:
+      'from-emerald-50/80 to-white ring-emerald-100 dark:from-emerald-950/40 dark:to-slate-900 dark:ring-emerald-900/50',
+    amber:
+      'from-amber-50/80 to-white ring-amber-100 dark:from-amber-950/30 dark:to-slate-900 dark:ring-amber-900/40',
+    indigo:
+      'from-indigo-50/80 to-white ring-indigo-100 dark:from-indigo-950/40 dark:to-slate-900 dark:ring-indigo-900/50',
   }
   return (
     <article
       className={`rounded-2xl bg-gradient-to-br p-5 shadow-lg ring-1 ${tones[tone]}`}
     >
-      <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+      <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
         {title}
       </h3>
-      <p className="mt-3 font-mono text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
+      <p className="mt-3 font-mono text-xl font-bold tracking-tight text-slate-900 dark:text-slate-50 sm:text-2xl">
         {value}
       </p>
-      {hint ? <p className="mt-2 text-sm leading-relaxed text-slate-600">{hint}</p> : null}
+      {hint ? (
+        <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">{hint}</p>
+      ) : null}
     </article>
   )
 }
@@ -67,11 +73,11 @@ export function InsightsSection() {
       <div className="mb-6">
         <h2
           id="insights-heading"
-          className="text-2xl font-bold tracking-tight text-slate-900"
+          className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white"
         >
           Insights
         </h2>
-        <p className="mt-1 text-sm text-slate-500">
+        <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
           Quick observations from your full dataset (not filter-scoped)
         </p>
       </div>

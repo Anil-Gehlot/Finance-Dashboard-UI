@@ -1,5 +1,6 @@
 import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from 'recharts'
 import { useFinance } from '../../hooks/useFinance.js'
+import { useTheme } from '../../hooks/useTheme.js'
 import { formatCurrency } from '../../utils/formatCurrency.js'
 import { EmptyState } from '../EmptyState.jsx'
 
@@ -18,15 +19,17 @@ function PieTooltip({ active, payload }) {
   if (!active || !payload?.length) return null
   const { name, value } = payload[0]
   return (
-    <div className="rounded-lg border border-slate-200 bg-white px-3 py-2 shadow-lg">
-      <p className="text-sm font-medium text-slate-800">{name}</p>
-      <p className="font-mono text-sm text-slate-600">{formatCurrency(value)}</p>
+    <div className="rounded-lg border border-slate-200 bg-white px-3 py-2 shadow-lg dark:border-slate-600 dark:bg-slate-800">
+      <p className="text-sm font-medium text-slate-800 dark:text-slate-100">{name}</p>
+      <p className="font-mono text-sm text-slate-600 dark:text-slate-300">{formatCurrency(value)}</p>
     </div>
   )
 }
 
 export function SpendingByCategoryChart() {
   const { expenseByCategoryFiltered, resetFilters } = useFinance()
+  const { theme } = useTheme()
+  const pieStroke = theme === 'dark' ? '#0f172a' : '#fff'
   const data = expenseByCategoryFiltered.map((d) => ({
     name: d.name,
     value: d.value,
@@ -41,7 +44,7 @@ export function SpendingByCategoryChart() {
           <button
             type="button"
             onClick={resetFilters}
-            className="rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white transition hover:bg-slate-800"
+            className="rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white transition hover:bg-slate-800 dark:bg-emerald-600 dark:hover:bg-emerald-500"
           >
             Clear filters
           </button>
@@ -63,7 +66,7 @@ export function SpendingByCategoryChart() {
             innerRadius={56}
             outerRadius={88}
             paddingAngle={2}
-            stroke="#fff"
+            stroke={pieStroke}
             strokeWidth={2}
           >
             {data.map((_, i) => (

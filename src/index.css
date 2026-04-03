@@ -1,5 +1,7 @@
 @import 'tailwindcss';
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --font-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
@@ -7,4 +9,8 @@
 
 html {
   scroll-behavior: smooth;
+}
+
+.dark {
+  color-scheme: dark;
 }

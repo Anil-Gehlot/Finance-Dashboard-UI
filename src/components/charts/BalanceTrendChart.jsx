@@ -8,6 +8,7 @@ import {
   YAxis,
 } from 'recharts'
 import { useFinance } from '../../hooks/useFinance.js'
+import { useTheme } from '../../hooks/useTheme.js'
 import { formatCurrency } from '../../utils/formatCurrency.js'
 import { EmptyState } from '../EmptyState.jsx'
 
@@ -15,9 +16,9 @@ function ChartTooltip({ active, payload, label }) {
   if (!active || !payload?.length) return null
   const row = payload[0].payload
   return (
-    <div className="rounded-lg border border-slate-200 bg-white px-3 py-2 shadow-lg">
-      <p className="text-xs font-medium text-slate-500">{label}</p>
-      <p className="font-mono text-sm font-semibold text-slate-900">
+    <div className="rounded-lg border border-slate-200 bg-white px-3 py-2 shadow-lg dark:border-slate-600 dark:bg-slate-800">
+      <p className="text-xs font-medium text-slate-500 dark:text-slate-400">{label}</p>
+      <p className="font-mono text-sm font-semibold text-slate-900 dark:text-slate-100">
         {formatCurrency(row.balance)}
       </p>
     </div>
@@ -26,6 +27,11 @@ function ChartTooltip({ active, payload, label }) {
 
 export function BalanceTrendChart() {
   const { balanceSeriesFiltered, resetFilters } = useFinance()
+  const { theme } = useTheme()
+  const isDark = theme === 'dark'
+  const gridStroke = isDark ? '#334155' : '#e2e8f0'
+  const tickFill = isDark ? '#94a3b8' : '#64748b'
+  const axisStroke = isDark ? '#475569' : '#cbd5e1'
   const data = balanceSeriesFiltered
 
   if (!data.length) {
@@ -37,7 +43,7 @@ export function BalanceTrendChart() {
           <button
             type="button"
             onClick={resetFilters}
-            className="rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white transition hover:bg-slate-800"
+            className="rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white transition hover:bg-slate-800 dark:bg-emerald-600 dark:hover:bg-emerald-500"
           >
             Clear filters
           </button>
@@ -59,18 +65,18 @@ export function BalanceTrendChart() {
               <stop offset="100%" stopColor="#10b981" stopOpacity={0} />
             </linearGradient>
           </defs>
-          <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" vertical={false} />
+          <CartesianGrid strokeDasharray="3 3" stroke={gridStroke} vertical={false} />
           <XAxis
             dataKey="date"
-            tick={{ fontSize: 11, fill: '#64748b' }}
+            tick={{ fontSize: 11, fill: tickFill }}
             tickFormatter={(d) => d.slice(5)}
-            stroke="#cbd5e1"
+            stroke={axisStroke}
             tickLine={false}
             axisLine={false}
           />
           <YAxis
-            tick={{ fontSize: 11, fill: '#64748b' }}
-            stroke="#cbd5e1"
+            tick={{ fontSize: 11, fill: tickFill }}
+            stroke={axisStroke}
             tickLine={false}
             axisLine={false}
             tickFormatter={(v) =>
