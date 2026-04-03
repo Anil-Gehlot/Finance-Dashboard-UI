@@ -156,7 +156,7 @@ export function TransactionModal({ transaction, onClose, onSave, onDelete }) {
             <select
               value={form.type}
               onChange={handleTypeChange}
-              className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-900 outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100 dark:focus:border-emerald-500 dark:focus:bg-slate-800"
+              className="select-field"
             >
               <option value="income">Income</option>
               <option value="expense">Expense</option>
@@ -170,7 +170,7 @@ export function TransactionModal({ transaction, onClose, onSave, onDelete }) {
               onChange={(e) =>
                 setForm((f) => ({ ...f, category: e.target.value }))
               }
-              className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-900 outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100 dark:focus:border-emerald-500 dark:focus:bg-slate-800"
+              className="select-field"
             >
               {cats.map((c) => (
                 <option key={c} value={c}>

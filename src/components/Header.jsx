@@ -1,5 +1,5 @@
-import { useFinance } from "../hooks/useFinance.js";
 import { useTheme } from "../hooks/useTheme.js";
+import { RoleDropdown } from "./RoleDropdown.jsx";
 
 const nav = [
   { href: "#overview", label: "Overview" },
@@ -8,7 +8,6 @@ const nav = [
 ];
 
 export function Header() {
-  const { role, setRole } = useFinance();
   const { theme, toggleTheme } = useTheme();
 
   return (
@@ -98,18 +97,12 @@ export function Header() {
             ))}
           </nav>
 
-          <label className="flex items-center gap-2 rounded-xl border border-slate-600 bg-slate-800/90 px-3 py-2 text-sm text-slate-200">
-            <span className="hidden sm:inline text-slate-400">Role</span>
-            <select
-              value={role}
-              onChange={(e) => setRole(e.target.value)}
-              className="cursor-pointer bg-transparent font-medium text-white outline-none"
-              aria-label="Switch role"
-            >
-              <option value="viewer">Viewer</option>
-              <option value="admin">Admin</option>
-            </select>
-          </label>
+          <div className="flex items-center gap-2">
+            <span className="hidden text-sm font-medium text-slate-400 sm:inline">
+              Role
+            </span>
+            <RoleDropdown />
+          </div>
         </div>
       </div>
     </header>

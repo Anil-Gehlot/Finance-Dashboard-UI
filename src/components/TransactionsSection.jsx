@@ -102,7 +102,7 @@ export function TransactionsSection() {
             <select
               value={typeFilter}
               onChange={(e) => setTypeFilter(e.target.value)}
-              className="rounded-xl border border-slate-200 bg-slate-50/80 px-3 py-2 text-sm text-slate-900 outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 dark:border-slate-600 dark:bg-slate-800/80 dark:text-slate-100 dark:focus:border-emerald-500 dark:focus:bg-slate-800"
+              className="select-field"
             >
               <option value="all">All</option>
               <option value="income">Income</option>
@@ -114,7 +114,7 @@ export function TransactionsSection() {
             <select
               value={categoryFilter}
               onChange={(e) => setCategoryFilter(e.target.value)}
-              className="rounded-xl border border-slate-200 bg-slate-50/80 px-3 py-2 text-sm text-slate-900 outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 dark:border-slate-600 dark:bg-slate-800/80 dark:text-slate-100 dark:focus:border-emerald-500 dark:focus:bg-slate-800"
+              className="select-field"
             >
               <option value="all">All categories</option>
               {categoryOptions.map((c) => (
@@ -130,7 +130,7 @@ export function TransactionsSection() {
               <select
                 value={sortField}
                 onChange={(e) => setSort(e.target.value, sortDir)}
-                className="min-w-0 flex-1 rounded-xl border border-slate-200 bg-slate-50/80 px-2 py-2 text-sm text-slate-900 outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 dark:border-slate-600 dark:bg-slate-800/80 dark:text-slate-100 dark:focus:border-emerald-500 dark:focus:bg-slate-800"
+                className="select-field min-w-0 flex-1"
               >
                 <option value="date">Date</option>
                 <option value="amount">Amount</option>
@@ -140,7 +140,7 @@ export function TransactionsSection() {
               <select
                 value={sortDir}
                 onChange={(e) => setSort(sortField, e.target.value)}
-                className="w-24 shrink-0 rounded-xl border border-slate-200 bg-slate-50/80 px-2 py-2 text-sm text-slate-900 outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 dark:border-slate-600 dark:bg-slate-800/80 dark:text-slate-100 dark:focus:border-emerald-500 dark:focus:bg-slate-800"
+                className="select-field w-28 shrink-0"
               >
                 <option value="desc">Desc</option>
                 <option value="asc">Asc</option>
