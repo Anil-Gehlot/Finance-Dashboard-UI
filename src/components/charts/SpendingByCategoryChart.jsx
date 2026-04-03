@@ -1,0 +1,78 @@
+import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from 'recharts'
+import { useFinance } from '../../hooks/useFinance.js'
+import { formatCurrency } from '../../utils/formatCurrency.js'
+import { EmptyState } from '../EmptyState.jsx'
+
+const COLORS = [
+  '#10b981',
+  '#f43f5e',
+  '#6366f1',
+  '#f59e0b',
+  '#8b5cf6',
+  '#06b6d4',
+  '#84cc16',
+  '#ec4899',
+]
+
+function PieTooltip({ active, payload }) {
+  if (!active || !payload?.length) return null
+  const { name, value } = payload[0]
+  return (
+    <div className="rounded-lg border border-slate-200 bg-white px-3 py-2 shadow-lg">
+      <p className="text-sm font-medium text-slate-800">{name}</p>
+      <p className="font-mono text-sm text-slate-600">{formatCurrency(value)}</p>
+    </div>
+  )
+}
+
+export function SpendingByCategoryChart() {
+  const { expenseByCategoryFiltered, resetFilters } = useFinance()
+  const data = expenseByCategoryFiltered.map((d) => ({
+    name: d.name,
+    value: d.value,
+  }))
+
+  if (!data.length) {
+    return (
+      <EmptyState
+        title="No expense data"
+        description="Spending breakdown appears when there are expenses in the current view."
+        action={
+          <button
+            type="button"
+            onClick={resetFilters}
+            className="rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white transition hover:bg-slate-800"
+          >
+            Clear filters
+          </button>
+        }
+      />
+    )
+  }
+
+  return (
+    <div className="h-[280px] w-full">
+      <ResponsiveContainer width="100%" height="100%">
+        <PieChart>
+          <Pie
+            data={data}
+            dataKey="value"
+            nameKey="name"
+            cx="50%"
+            cy="50%"
+            innerRadius={56}
+            outerRadius={88}
+            paddingAngle={2}
+            stroke="#fff"
+            strokeWidth={2}
+          >
+            {data.map((_, i) => (
+              <Cell key={i} fill={COLORS[i % COLORS.length]} />
+            ))}
+          </Pie>
+          <Tooltip content={<PieTooltip />} />
+        </PieChart>
+      </ResponsiveContainer>
+    </div>
+  )
+}
